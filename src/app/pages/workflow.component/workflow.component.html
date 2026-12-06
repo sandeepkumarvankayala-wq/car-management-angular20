@@ -1,0 +1,64 @@
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">QUALITY OPERATIONS / PROCESS</div>
+    <h1>CAR workflow</h1>
+    <p>Track a corrective action through each stage and advance it as work is completed.</p>
+  </div>
+</div>
+
+@if(service.cars().length){
+  <article class="panel workflow-panel">
+    <div class="panel-heading">
+      <div><h2>CAR progress</h2><p>Select a CAR to see its current position in the workflow.</p></div>
+      <label class="car-picker">Select CAR
+        <select class="form-control" name="workflowCar" [ngModel]="selectedCarId()" (ngModelChange)="selectCar($event)">
+          @for(car of service.cars(); track car.id){<option [value]="car.id">{{car.id}} · {{car.title}}</option>}
+        </select>
+      </label>
+    </div>
+
+    @if(selectedCar(); as car){
+      <div class="selected-car">
+        <div>
+          <span class="eyebrow">{{car.id}}</span>
+          <h3>{{car.title}}</h3>
+          <p>Current stage: <strong class="current-stage">{{car.status}}</strong></p>
+        </div>
+        <div class="selected-car-actions">
+          <a class="text-link" [routerLink]="['/cars', car.id]">Open CAR →</a>
+          @if(selectedStageIndex() < service.statuses.length - 1){
+            <button class="btn btn-primary" type="button" (click)="advance()">Advance to {{service.statuses[selectedStageIndex() + 1]}} →</button>
+          } @else {
+            <span class="closed-note">✓ Workflow complete</span>
+          }
+        </div>
+      </div>
+    }
+
+    <div class="workflow-track">
+      @for(stage of service.statuses; track stage; let i = $index){
+        <div class="workflow-stage" [class.is-complete]="i < selectedStageIndex()" [class.is-current]="i === selectedStageIndex()">
+          <div class="workflow-node" [class.workflow-final]="i === service.statuses.length - 1">{{i + 1}}</div>
+          <div class="workflow-copy">
+            <strong>{{stage}}</strong>
+            <p>{{descriptions[stage]}}</p>
+            <span>{{count(stage)}} CARs currently here</span>
+          </div>
+        </div>
+      }
+    </div>
+  </article>
+} @else {
+  <article class="panel empty-state">
+    No CARs are available to track. <a routerLink="/cars/new">Create a CAR</a>
+  </article>
+}
+
+<article class="panel workflow-summary">
+  <h2>Current workload by stage</h2>
+  <div class="stage-pills">
+    @for(stage of service.statuses; track stage){
+      <div class="stage-pill"><span>{{stage}}</span><strong>{{count(stage)}}</strong></div>
+    }
+  </div>
+</article>

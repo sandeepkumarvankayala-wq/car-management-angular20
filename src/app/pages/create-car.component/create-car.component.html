@@ -1,0 +1,37 @@
+<div class="page-heading"><div><div class="eyebrow">QUALITY OPERATIONS / NEW RECORD</div><h1>Create corrective action</h1><p>Capture the issue details and assign ownership to start the workflow.</p></div><a class="btn btn-outline" routerLink="/cars">Cancel</a></div>
+    <div class="stepper panel"><div class="step active"><span>1</span><div><strong>Basic information</strong><small>Issue overview</small></div></div><div class="step-line"></div><div class="step" [class.active]="step()>=2"><span>2</span><div><strong>Problem details</strong><small>Location & severity</small></div></div><div class="step-line"></div><div class="step" [class.active]="step()>=3"><span>3</span><div><strong>Ownership</strong><small>Assign people</small></div></div><div class="step-line"></div><div class="step" [class.active]="step()>=4"><span>4</span><div><strong>Review & submit</strong><small>Confirm details</small></div></div></div>
+    <article class="panel form-panel">
+      @if(step()===1){<div class="form-heading"><h2>Basic information</h2><p>Start with a clear title and description of the quality issue.</p></div><div class="form-grid"><label class="field full">CAR title <em>*</em><input class="form-control" [(ngModel)]="form.title" placeholder="e.g. Brake assembly torque deviation"></label><label class="field full">Problem description <em>*</em><textarea class="form-control" rows="4" [(ngModel)]="form.description" placeholder="Describe what happened, where it was found, and its impact..."></textarea></label></div>}
+      @if(step()===2){<div class="form-heading"><h2>Problem details</h2><p>Identify the plant, production line and impact level.</p></div><div class="form-grid"><label class="field">Plant <em>*</em><select class="form-control" [(ngModel)]="form.plant"><option value="">Select plant</option><option>Chennai Plant</option><option>Pune Plant</option><option>Hyderabad Plant</option><option>Bengaluru Plant</option></select></label><label class="field">Production line <em>*</em><input class="form-control" [(ngModel)]="form.line" placeholder="e.g. Assembly Line A"></label><label class="field">Severity <em>*</em><select class="form-control" [(ngModel)]="form.severity"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></label><label class="field">Target due date <em>*</em><input class="form-control" type="date" [(ngModel)]="form.dueDate"></label></div>}
+      @if(step()===3){<div class="form-heading"><h2>Owner assignment</h2><p>Choose the person responsible and the approving manager.</p></div><div class="form-grid"><label class="field">CAR owner <em>*</em><select class="form-control" [(ngModel)]="form.owner"><option value="">Select owner</option><option>Sam Wilson</option><option>Ravi Kumar</option><option>Meera Patel</option><option>Arjun Reddy</option><option>Nisha Verma</option><option>Sandeep Vankayala</option></select></label><label class="field">Approver <em>*</em><select class="form-control" [(ngModel)]="form.approver"><option value="">Select approver</option><option>Priya Sharma</option><option>Anita Rao</option><option>John Mathew</option><option>Ravi Shah</option></select></label></div><div class="info-callout">ⓘ The selected owner will be notified when this CAR is submitted.</div>}
+      @if(step()===4){
+        <div class="form-heading"><h2>Review & submit</h2><p>Check the information below and optionally add supporting files.</p></div>
+        <div class="attachment-upload">
+          <label class="field" for="car-attachments">Attachments (optional)
+            <input id="car-attachments" class="form-control file-input" type="file" multiple
+              accept=".jpg,.jpeg,.png,.heic,.pdf,.docx,.xlsx,.pptx,.txt,.csv"
+              [disabled]="validatingAttachments() || attachments().length >= 20"
+              (change)="onFilesSelected($event)">
+          </label>
+          <p class="attachment-hint">JPG, PNG, HEIC, PDF, DOCX, XLSX, PPTX, TXT or CSV · 25 MB per file · up to 20 files.</p>
+        </div>
+        @if(validatingAttachments()){<p class="attachment-status" role="status">Validating file type and contents…</p>}
+        @if(attachmentErrors().length){
+          <ul class="attachment-errors" role="alert">
+            @for(message of attachmentErrors(); track $index){<li>{{message}}</li>}
+          </ul>
+        }
+        @if(attachments().length){
+          <ul class="attachment-list" aria-label="Validated attachments">
+            @for(file of attachments(); track $index; let i = $index){
+              <li><span><strong>{{file.name}}</strong><small>{{formatFileSize(file.size)}}</small></span><button class="remove-attachment" type="button" (click)="removeAttachment(i)">Remove</button></li>
+            }
+          </ul>
+        }
+        <div class="review-grid">@for(item of reviewItems;track item.label){<div class="review-item"><label>{{item.label}}</label><strong>{{item.value}}</strong></div>}</div>
+        <div class="info-callout">Files are validated in your browser only. They are not uploaded or saved by this demo.</div>
+        <div class="info-callout">✓ Your CAR will be created with Submitted status and will appear in the CAR list.</div>
+      }
+      @if(error()){<p class="form-error">{{error()}}</p>}
+      <div class="form-actions"><button class="btn btn-outline" (click)="back()" [disabled]="step()===1">← Back</button><span class="muted">Step {{step()}} of 4</span>@if(step()<4){<button class="btn btn-primary" (click)="next()">Continue →</button>}@else{<button class="btn btn-primary" (click)="submit()" [disabled]="validatingAttachments()">✓ Submit CAR</button>}</div>
+    </article>

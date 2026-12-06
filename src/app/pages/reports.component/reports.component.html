@@ -1,0 +1,73 @@
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">QUALITY OPERATIONS / INSIGHTS</div>
+    <h1>Reports & analytics</h1>
+    <p>Understand trends, risk levels and plant performance at a glance.</p>
+  </div>
+  <button class="btn btn-outline" (click)="print()">⇩ Export report</button>
+</div>
+<div class="stats-grid report-stats">
+  <article class="stat-card">
+    <div class="stat-top"><span>Total CARs</span><span class="stat-icon blue">▤</span></div>
+    <div class="stat-value">{{service.total()}}</div>
+    <div class="stat-foot">All recorded corrective actions</div>
+  </article>
+  <article class="stat-card">
+    <div class="stat-top"><span>Closure rate</span><span class="stat-icon green">✓</span></div>
+    <div class="stat-value">{{service.total() ? (service.closed()/service.total()*100 | number:'1.0-0') : 0}}%</div>
+    <div class="stat-foot">Of all recorded CARs</div>
+  </article>
+  <article class="stat-card">
+    <div class="stat-top"><span>Overdue</span><span class="stat-icon red">!</span></div>
+    <div class="stat-value">{{service.overdue()}}</div>
+    <div class="stat-foot">Open items past due date</div>
+  </article>
+  <article class="stat-card">
+    <div class="stat-top"><span>Plants covered</span><span class="stat-icon purple">⌖</span></div>
+    <div class="stat-value">{{plants.length}}</div>
+    <div class="stat-foot">Active production locations</div>
+  </article>
+</div>
+<div class="dashboard-grid">
+  <article class="panel report-panel">
+    <div class="panel-heading">
+      <div><h2>Monthly CAR trend</h2><p>CARs created over the last six months</p></div>
+    </div>
+    <div class="trend-chart">
+      <div class="y-labels">@for(tick of trendTicks;track $index){<span>{{tick}}</span>}</div>
+      <div class="trend-bars">
+        @for(month of monthly();track month.key){
+          <div class="trend-col">
+            <div class="trend-bar" [style.height.%]="barHeight(month.count)"></div>
+            <small>{{month.label}}</small>
+          </div>
+        }
+      </div>
+    </div>
+  </article>
+  <article class="panel report-panel">
+    <div class="panel-heading">
+      <div><h2>Severity analysis</h2><p>Current open and closed records</p></div>
+    </div>
+    @for(item of severity;track item.name){
+      <div class="bar-row report-bar">
+        <div class="bar-label"><span>{{item.name}}</span><strong>{{countSeverity(item.name)}}</strong></div>
+        <div class="bar-track">
+          <div class="bar-fill" [style.width.%]="service.total()?countSeverity(item.name)/service.total()*100:0" [style.background]="item.color"></div>
+        </div>
+      </div>
+    }
+  </article>
+</div>
+<article class="panel report-panel plant-panel">
+  <div class="panel-heading">
+    <div><h2>Plant-wise analysis</h2><p>Corrective actions grouped by location</p></div>
+  </div>
+  <div class="plant-grid">
+    @for(plant of plants;track plant){
+      <div class="plant-card">
+        <span class="plant-symbol">⌖</span><strong>{{plant}}</strong><b>{{countPlant(plant)}}</b><small>CAR records</small>
+      </div>
+    }
+  </div>
+</article>

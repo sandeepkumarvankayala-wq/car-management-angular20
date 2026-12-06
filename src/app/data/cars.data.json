@@ -1,0 +1,99 @@
+[
+  {
+    "id": "CAR-2026-001",
+    "title": "Brake assembly torque deviation",
+    "description": "Torque readings on the final brake assembly station exceeded the approved tolerance during the morning shift.",
+    "plant": "Chennai Plant",
+    "line": "Assembly Line A",
+    "status": "Root Cause",
+    "severity": "High",
+    "owner": "Sam Wilson",
+    "approver": "Priya Sharma",
+    "dueDate": "2026-12-12",
+    "createdAt": "2026-11-28",
+    "updatedAt": "2026-12-04",
+    "attachments": ["Torque-report.pdf", "station-photo.jpg"],
+    "history": [
+      {"label":"Created","date":"2026-11-28","detail":"CAR raised by Quality team"},
+      {"label":"Assigned","date":"2026-11-29","detail":"Assigned to Sam Wilson"},
+      {"label":"Containment","date":"2026-12-01","detail":"Affected batch isolated"}
+    ]
+  },
+  {
+    "id": "CAR-2026-002",
+    "title": "Motor housing surface defects",
+    "description": "Surface scratches found on motor housing components during incoming inspection.",
+    "plant": "Pune Plant",
+    "line": "Machining Line 2",
+    "status": "Closed",
+    "severity": "Medium",
+    "owner": "Ravi Kumar",
+    "approver": "Anita Rao",
+    "dueDate": "2026-11-30",
+    "createdAt": "2026-11-12",
+    "updatedAt": "2026-11-29",
+    "attachments": ["inspection-summary.pdf"],
+    "history": [
+      {"label":"Created","date":"2026-11-12","detail":"Issue logged by incoming quality"},
+      {"label":"Corrective Action","date":"2026-11-21","detail":"Protective packaging introduced"},
+      {"label":"Closed","date":"2026-11-29","detail":"Effectiveness verified and approved"}
+    ]
+  },
+  {
+    "id": "CAR-2026-003",
+    "title": "Packaging label mismatch",
+    "description": "Finished goods cartons displayed an outdated product revision label.",
+    "plant": "Hyderabad Plant",
+    "line": "Packaging Line C",
+    "status": "Submitted",
+    "severity": "Critical",
+    "owner": "Meera Patel",
+    "approver": "John Mathew",
+    "dueDate": "2026-12-06",
+    "createdAt": "2026-12-02",
+    "updatedAt": "2026-12-03",
+    "attachments": ["label-sample.png"],
+    "history": [
+      {"label":"Created","date":"2026-12-02","detail":"CAR submitted for review"}
+    ]
+  },
+  {
+    "id": "CAR-2026-004",
+    "title": "Welding fixture calibration overdue",
+    "description": "Calibration sticker and system record indicate an overdue fixture calibration.",
+    "plant": "Chennai Plant",
+    "line": "Welding Line B",
+    "status": "Containment",
+    "severity": "High",
+    "owner": "Arjun Reddy",
+    "approver": "Priya Sharma",
+    "dueDate": "2026-12-08",
+    "createdAt": "2026-11-25",
+    "updatedAt": "2026-12-04",
+    "attachments": ["calibration-log.xlsx"],
+    "history": [
+      {"label":"Created","date":"2026-11-25","detail":"Audit finding recorded"},
+      {"label":"Assigned","date":"2026-11-26","detail":"Assigned to Arjun Reddy"},
+      {"label":"Containment","date":"2026-12-04","detail":"Fixture removed from production"}
+    ]
+  },
+  {
+    "id": "CAR-2026-005",
+    "title": "Supplier dimension variation",
+    "description": "A batch of supplied brackets showed dimensional variation beyond drawing tolerance.",
+    "plant": "Pune Plant",
+    "line": "Incoming Quality",
+    "status": "Verification",
+    "severity": "Low",
+    "owner": "Nisha Verma",
+    "approver": "Ravi Shah",
+    "dueDate": "2026-12-05",
+    "createdAt": "2026-11-18",
+    "updatedAt": "2026-12-04",
+    "attachments": ["supplier-8d.pdf"],
+    "history": [
+      {"label":"Created","date":"2026-11-18","detail":"Supplier issue logged"},
+      {"label":"Corrective Action","date":"2026-11-30","detail":"Supplier updated machining process"}
+    ]
+  }
+]

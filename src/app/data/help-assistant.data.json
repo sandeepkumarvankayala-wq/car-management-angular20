@@ -1,0 +1,34 @@
+[
+  {
+    "keywords": ["create a car", "new car", "create corrective action", "submit a car"],
+    "answer": "To create a CAR, open Create CAR and complete the four steps: issue details, plant and severity, owner and approver, then review and submit. Submitted CARs appear in the CAR List.",
+    "actionLabel": "Create a CAR",
+    "route": "/cars/new"
+  },
+  {
+    "keywords": ["workflow", "status", "stuck", "submitted", "assigned", "containment", "root cause", "corrective action", "verification", "closed"],
+    "answer": "CARs move through Draft, Submitted, Assigned, Containment, Root Cause, Corrective Action, Verification, and Closed. Open the CAR to review its current stage and history. If it is stuck, contact its listed owner or approver with the CAR ID and status.",
+    "actionLabel": "View workflow",
+    "route": "/workflow"
+  },
+  {
+    "keywords": ["attachment", "attachments", "upload file", "evidence", "document"],
+    "answer": "CAR attachments are selected during the final review step. This demo accepts JPG, PNG, HEIC, PDF, DOCX, XLSX, PPTX, TXT, and CSV files, up to 25 MB each. Files are validated in your browser and are not uploaded to a server."
+  },
+  {
+    "keywords": ["contact", "support", "who should i contact", "who do i contact", "administrator", "admin", "approver", "owner", "login", "access", "permission", "account"],
+    "answer": "For a CAR action, contact the owner or approver listed on that CAR. For login, account, role, access, or technical issues, contact your workspace administrator. No support email is configured in this demo, so ask your organization for the administrator's contact details."
+  },
+  {
+    "keywords": ["find a car", "search car", "car list", "car id", "look up a car"],
+    "answer": "Use CAR List to browse and filter records, or enter a CAR ID in the global search at the top of the page.",
+    "actionLabel": "Open CAR List",
+    "route": "/cars"
+  },
+  {
+    "keywords": ["invite user", "add user", "team member", "user role"],
+    "answer": "Open Users in the sidebar and select Invite user. Choose the appropriate role. If you cannot manage users, ask your workspace administrator.",
+    "actionLabel": "Open Users",
+    "route": "/users"
+  }
+]

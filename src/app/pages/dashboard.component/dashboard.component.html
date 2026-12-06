@@ -1,0 +1,36 @@
+<div class="page-heading">
+      <div><div class="eyebrow">{{ dateLabel }}</div><h1>{{ greeting }}, {{firstName}} <span class="wave">✦</span></h1><p>Here's what's happening across your corrective actions today.</p></div>
+      <a class="btn btn-primary" routerLink="/cars/new"><span>＋</span> Create new CAR</a>
+    </div>
+    <div class="stats-grid">
+      <article class="stat-card"><div class="stat-top"><span>Total CARs</span><span class="stat-icon blue">▤</span></div><div class="stat-value">{{ service.total() }}</div><div class="stat-foot">{{ service.createdThisMonth() }} created this month</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Open CARs</span><span class="stat-icon amber">◷</span></div><div class="stat-value">{{ service.open() }}</div><div class="stat-foot">Currently in progress</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Closed CARs</span><span class="stat-icon green">✓</span></div><div class="stat-value">{{ service.closed() }}</div><div class="stat-foot">{{ service.closedThisMonth() }} closed this month</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Overdue CARs</span><span class="stat-icon red">!</span></div><div class="stat-value">{{ service.overdue() }}</div><div class="stat-foot">{{ service.overdue() ? 'Past due date' : 'None past due' }}</div></article>
+    </div>
+    <div class="dashboard-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h2>CAR status overview</h2><p>Distribution across workflow stages</p></div><span class="select-chip">This month⌄</span></div>
+        <div class="status-chart-wrap">
+          <div class="donut" [style.background]="statusGradient"><div class="donut-center"><strong>{{ service.total() }}</strong><small>Total CARs</small></div></div>
+          <div class="legend">
+            @for (item of statusStats; track item.name) { <div class="legend-row"><span class="legend-dot" [style.background]="item.color"></span><span>{{item.name}}</span><strong>{{item.count}}</strong></div> }
+          </div>
+        </div>
+      </article>
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h2>Severity distribution</h2><p>CARs by priority level</p></div><span class="select-chip">All plants⌄</span></div>
+        <div class="severity-bars">
+          @for (item of severityStats; track item.name) {
+            <div class="bar-row"><div class="bar-label"><span>{{item.name}}</span><strong>{{item.count}}</strong></div><div class="bar-track"><div class="bar-fill" [style.width.%]="service.total() ? item.count / service.total() * 100 : 0" [style.background]="item.color"></div></div></div>
+          }
+        </div>
+        <div class="chart-note"><span class="note-dot"></span>Critical and high severity require priority review</div>
+      </article>
+    </div>
+    <article class="panel activity-panel">
+      <div class="panel-heading"><div><h2>Recent CAR activity</h2><p>Latest updates from your quality teams</p></div><a class="text-link" routerLink="/cars">View all CARs →</a></div>
+      <div class="table-wrap"><table><thead><tr><th>CAR ID</th><th>TITLE</th><th>STATUS</th><th>SEVERITY</th><th>OWNER</th><th>LAST UPDATED</th></tr></thead>
+        <tbody>@for (car of service.recent(); track car.id) {<tr><td><a class="id-link" [routerLink]="['/cars',car.id]">{{car.id}}</a></td><td class="title-cell">{{car.title}}</td><td><span class="status-badge" [class]="statusClass(car.status)">{{car.status}}</span></td><td><span class="severity-label" [class]="severityClass(car.severity)"><i></i>{{car.severity}}</span></td><td>{{car.owner}}</td><td>{{car.updatedAt}}</td></tr>}</tbody>
+      </table></div>
+    </article>

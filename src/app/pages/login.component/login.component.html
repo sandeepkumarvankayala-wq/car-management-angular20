@@ -1,0 +1,29 @@
+<main class="login-page">
+  <section class="login-card">
+    <div class="login-brand">
+      <span class="brand-mark">C</span>
+      <span>CAR<span class="brand-light">Flow</span><small>QUALITY OPERATIONS</small></span>
+    </div>
+    <div class="login-heading">
+      <div class="eyebrow">WORKSPACE ACCESS</div>
+      <h1>Welcome back</h1>
+      <p>Sign in with your CARFlow account.</p>
+    </div>
+    <form #loginForm="ngForm" (ngSubmit)="signIn()">
+      <div class="login-fields">
+        <label class="field" for="login-email">Email address
+          <input id="login-email" class="form-control" name="email" type="email" [(ngModel)]="email" required autocomplete="username" placeholder="name@company.com">
+        </label>
+        <label class="field" for="login-password">Password
+          <input id="login-password" class="form-control" name="password" type="password" [(ngModel)]="password" required minlength="8" autocomplete="current-password" placeholder="Enter your password">
+        </label>
+      </div>
+      @if(error()){<p class="form-error" role="alert">{{error()}}</p>}
+      <button class="btn btn-primary login-button" type="submit" [disabled]="loginForm.invalid || submitting()">
+        {{submitting() ? 'Signing in…' : 'Sign in'}}
+      </button>
+    </form>
+    <p class="demo-notice">Demo sign-in only. Salted password hashes are stored in this browser; this is not production authentication.</p>
+    <p class="register-link">New to CARFlow? <a routerLink="/register">Create an account</a></p>
+  </section>
+</main>

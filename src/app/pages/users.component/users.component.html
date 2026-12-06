@@ -1,0 +1,74 @@
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">ADMINISTRATION / TEAM</div>
+    <h1>Users & roles</h1>
+    <p>People involved in the corrective action process.</p>
+  </div>
+  <button class="btn btn-primary" type="button" (click)="openInvite()">＋ Invite user</button>
+</div>
+<article class="panel list-panel">
+  <div class="panel-heading users-heading">
+    <div>
+      <h2>Team members</h2>
+      <p>@if(userSearch()){Search results for “{{userSearch()}}”}@else{CAR owners, approvers and users added to this workspace}</p>
+    </div>
+    @if(userSearch()){<a class="text-link" routerLink="/users">Clear search</a>}
+    <span class="select-chip">{{users().length}} {{userSearch() ? 'results' : 'members'}}</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>USER</th><th>ROLE</th><th>OPEN CARs</th><th>TOTAL CARs</th></tr></thead>
+      <tbody>
+        @for(user of users();track user.name){
+          <tr>
+            <td><div class="user-cell"><span class="avatar">{{user.initials}}</span><span><strong>{{user.name}}</strong>@if(user.email){<small>{{user.email}}</small>}</span></div></td>
+            <td>{{user.role}}</td>
+            <td>{{user.openCars}}</td>
+            <td>{{user.totalCars}}</td>
+          </tr>
+        }
+        @empty {<tr><td colspan="4" class="empty-state">No owners or approvers are assigned to CAR records.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+</article>
+
+@if(inviteOpen()){
+  <div class="invite-backdrop">
+    <section class="invite-dialog panel" role="dialog" aria-modal="true" aria-labelledby="invite-title">
+      <div class="invite-heading">
+        <div><h2 id="invite-title">Invite a team member</h2><p>Add a user and assign their CAR role.</p></div>
+        <button class="dialog-close" type="button" aria-label="Close invite form" (click)="closeInvite()">×</button>
+      </div>
+      <form #form="ngForm" (ngSubmit)="invite()">
+        <div class="invite-fields">
+          <label class="field">Full name <em>*</em>
+            <input class="form-control" name="name" [(ngModel)]="inviteForm.name" required placeholder="e.g. Alex Morgan">
+          </label>
+          <label class="field">Email address <em>*</em>
+            <input class="form-control" name="email" type="email" [(ngModel)]="inviteForm.email" required placeholder="name@company.com">
+          </label>
+          <label class="field">Role <em>*</em>
+            <select class="form-control" name="role" [(ngModel)]="inviteForm.role" required>
+              <option value="Car.Initiator">Car.Initiator</option>
+              <option value="Car.Owner">Car.Owner</option>
+              <option value="Car.Approver">Car.Approver</option>
+            </select>
+          </label>
+        </div>
+        <div class="role-permissions" aria-live="polite">
+          <strong>{{inviteForm.role}} permissions</strong>
+          <ul>
+            @for(permission of permissionsByRole[inviteForm.role]; track permission){<li>{{permission}}</li>}
+          </ul>
+        </div>
+        @if(inviteError()){<p class="form-error" role="alert">{{inviteError()}}</p>}
+        <p class="invite-note">This demo saves team members in this browser; it does not send an email.</p>
+        <div class="invite-actions">
+          <button class="btn btn-outline" type="button" (click)="closeInvite()">Cancel</button>
+          <button class="btn btn-primary" type="submit" [disabled]="form.invalid">＋ Add user</button>
+        </div>
+      </form>
+    </section>
+  </div>
+}

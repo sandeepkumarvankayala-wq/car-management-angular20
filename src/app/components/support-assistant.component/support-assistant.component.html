@@ -1,0 +1,29 @@
+@if(assistant.isOpen()){
+  <div class="assistant-backdrop" (click)="assistant.close()">
+    <section class="assistant-panel" role="dialog" aria-modal="true" aria-labelledby="assistant-title" (click)="$event.stopPropagation()" (keydown.escape)="assistant.close()">
+      <header class="assistant-header">
+        <div>
+          <h2 id="assistant-title">CARFlow Help Assistant</h2>
+          <small>Local JSON guide · live AI is not connected</small>
+        </div>
+        <button type="button" class="assistant-close" aria-label="Close help assistant" (click)="assistant.close()">×</button>
+      </header>
+      <div class="assistant-messages" role="log" aria-live="polite" aria-label="Help conversation">
+        @for(message of messages(); track $index){
+          <article class="assistant-message" [class.assistant-user-message]="message.role === 'user'">
+            <p>{{message.answer}}</p>
+            @if(message.route && message.actionLabel){
+              <a [routerLink]="message.route" (click)="assistant.close()">{{message.actionLabel}} →</a>
+            }
+          </article>
+        }
+      </div>
+      <form class="assistant-form" (ngSubmit)="submit()">
+        <label class="assistant-sr-only" for="assistant-question">Ask a question</label>
+        <input id="assistant-question" name="question" [(ngModel)]="question" maxlength="300" autocomplete="off" placeholder="Ask about CARs or support…">
+        <button type="submit" [disabled]="!question.trim()">Send</button>
+      </form>
+      <p class="assistant-contact">For account, access, or technical issues, contact your workspace administrator.</p>
+    </section>
+  </div>
+}

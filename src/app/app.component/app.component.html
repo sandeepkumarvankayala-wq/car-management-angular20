@@ -1,0 +1,147 @@
+@if(authService.currentUser()){
+    <div class="app-shell">
+      <aside class="sidebar" [class.sidebar-open]="menuOpen()">
+        <a class="brand" routerLink="/" (click)="menuOpen.set(false)">
+          <span class="brand-mark">C</span><span>CAR<span class="brand-light">Flow</span><small>QUALITY OPERATIONS</small></span>
+        </a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="nav-list">
+          <a routerLink="/" [routerLinkActiveOptions]="{exact:true}" routerLinkActive="active" (click)="menuOpen.set(false)"><span class="nav-icon">▦</span>Dashboard</a>
+          <a routerLink="/cars" routerLinkActive="active" (click)="menuOpen.set(false)"><span class="nav-icon">▤</span>CAR List <span class="nav-count">{{carService.total()}}</span></a>
+          <a routerLink="/cars/new" routerLinkActive="active" (click)="menuOpen.set(false)"><span class="nav-icon">＋</span>Create CAR</a>
+          <a routerLink="/workflow" routerLinkActive="active" (click)="menuOpen.set(false)"><span class="nav-icon">⇢</span>Workflow</a>
+          <a routerLink="/reports" routerLinkActive="active" (click)="menuOpen.set(false)"><span class="nav-icon">▥</span>Reports</a>
+          <a routerLink="/users" routerLinkActive="active" (click)="menuOpen.set(false)"><span class="nav-icon">♙</span>Users</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Ask the CARFlow help assistant for guidance.</p><button class="help-assistant-launch" type="button" (click)="helpAssistant.open()">Ask for help ↗</button><small>For account or technical issues, contact your workspace administrator.</small></div>
+          <div class="side-user"><div class="avatar">@if(profileImageUrl()){<img class="avatar-image" [src]="profileImageUrl()" alt="">} @else {{{authService.currentUser()?.initials}}}</div><div><strong>{{authService.currentUser()?.name}}</strong><small>{{authService.currentUser()?.role}}</small></div></div>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu icon-button" (click)="menuOpen.set(!menuOpen())" aria-label="Toggle navigation">☰</button>
+          <div class="breadcrumb">Workspace <span>/</span> <strong>Quality Operations</strong></div>
+          <div class="top-actions">
+            <div class="global-search-wrap" (focusout)="onSearchFocusOut($event)">
+              <div class="global-search">
+                <span>⌕</span>
+                <input placeholder="Search anything..." aria-label="Search CARs and team members"
+                  [value]="searchQuery()" [attr.aria-expanded]="searchOpen()" aria-controls="global-search-results"
+                  role="combobox" aria-autocomplete="list" autocomplete="off"
+                  (input)="updateSearch($event)" (focus)="searchOpen.set(true)"
+                  (keydown.enter)="openFirstSearchResult()" (keydown.escape)="closeSearch()">
+                @if(searchQuery()){
+                  <button class="search-clear" type="button" aria-label="Clear search" (click)="clearSearch()">×</button>
+                }
+                <kbd>⌘ K</kbd>
+              </div>
+              @if(searchOpen() && searchQuery().trim()){
+                <div class="global-search-results" id="global-search-results" role="listbox" aria-label="Search results">
+                  @if(searchResults().cars.length){
+                    <div class="search-group">
+                      <span class="search-group-label">CAR records</span>
+                      @for(car of searchResults().cars; track car.id){
+                        <button class="search-result" type="button" role="option" (click)="openCar(car.id)">
+                          <span class="search-result-icon">▤</span>
+                          <span class="search-result-copy"><strong>{{car.id}} · {{car.title}}</strong><small>{{car.status}} · {{car.owner}} · {{car.plant}}</small></span>
+                        </button>
+                      }
+                    </div>
+                  }
+                  @if(searchResults().accounts.length){
+                    <div class="search-group">
+                      <span class="search-group-label">Team members</span>
+                      @for(account of searchResults().accounts; track account.id){
+                        <button class="search-result" type="button" role="option" (click)="openTeamMember(account.name)">
+                          <span class="avatar">{{account.initials}}</span>
+                          <span class="search-result-copy"><strong>{{account.name}}</strong><small>{{account.email}} · {{account.role}}</small></span>
+                        </button>
+                      }
+                    </div>
+                  }
+                  @if(!searchResults().cars.length && !searchResults().accounts.length){
+                    <p class="search-empty">No CARs or team members match “{{searchQuery()}}”.</p>
+                  }
+                </div>
+              }
+            </div>
+            <button class="icon-button notification" aria-label="Notifications">♧<i></i></button>
+            <div class="top-profile-wrap">
+              <button class="top-profile" type="button" [attr.aria-expanded]="profileMenuOpen()" (click)="toggleProfileMenu()">
+                <div class="avatar">@if(profileImageUrl()){<img class="avatar-image" [src]="profileImageUrl()" alt="">} @else {{{authService.currentUser()?.initials}}}</div>
+                <div><strong>{{authService.currentUser()?.name}}</strong><small>{{authService.currentUser()?.role}}</small></div>
+                <span>⌄</span>
+              </button>
+              @if(profileMenuOpen()){
+                <div class="profile-menu" [class.profile-menu-with-video]="profileVideoUrl()">
+                  <small>{{authService.currentUser()?.email}}</small>
+                  @if(profileVideoUrl()){
+                    <div class="profile-menu-video">
+                      <video #profileMenuVideo [src]="profileVideoUrl()" controls playsinline preload="metadata" aria-label="Profile video clip"></video>
+                    </div>
+                  }
+                  <button type="button" (click)="openProfileEditor()">Edit profile media</button>
+                  <button type="button" (click)="signOut()">Switch account / Sign out</button>
+                </div>
+              }
+            </div>
+          </div>
+        </header>
+        <section class="page-content"><router-outlet /></section>
+        <footer class="footer"><span>© {{currentYear}} CARFlow. All rights reserved.</span><span>Version 1.0.0 <b>•</b> Made for better quality</span></footer>
+      </main>
+      <app-support-assistant />
+      @if(profileEditorOpen()){
+        <div class="profile-backdrop" (click)="closeProfileEditor()">
+          <section class="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-title" (click)="$event.stopPropagation()">
+            <div class="profile-dialog-heading">
+              <div><h2 id="profile-title">Profile media</h2><p>Update your profile photo and introduction clip.</p></div>
+              <button class="profile-dialog-close" type="button" aria-label="Close profile editor" (click)="closeProfileEditor()">×</button>
+            </div>
+            @if(!profileMediaLoaded()){<p class="profile-status">Loading saved profile media…</p>}
+            <div class="profile-media-section">
+              <h3>Profile photo</h3>
+              <div class="profile-image-preview">
+                @if(profileImageUrl()){<img [src]="profileImageUrl()" alt="Profile photo preview">}
+                @else{<span>{{authService.currentUser()?.initials}}</span>}
+              </div>
+              <div class="profile-media-actions">
+                <label class="profile-upload-button" [class.disabled]="profileMediaBusy()">
+                  Upload photo
+                  <input type="file" accept="image/*" [disabled]="profileMediaBusy()" (change)="uploadProfileMedia('image', $event)">
+                </label>
+                @if(profileImageUrl()){
+                  <button class="profile-remove-button" type="button" [disabled]="profileMediaBusy()" (click)="removeProfileMedia('image')">Remove</button>
+                }
+                <small>JPG, PNG, GIF or other image · up to 5 MB</small>
+              </div>
+            </div>
+            <div class="profile-media-section">
+              <h3>Profile video clip</h3>
+              @if(profileVideoUrl()){
+                <video class="profile-video-preview" [src]="profileVideoUrl()" controls preload="metadata">Your browser does not support video playback.</video>
+              } @else {
+                <p class="profile-empty-video">No profile video uploaded.</p>
+              }
+              <div class="profile-media-actions">
+                <label class="profile-upload-button" [class.disabled]="profileMediaBusy()">
+                  Upload video
+                  <input type="file" accept="video/*" [disabled]="profileMediaBusy()" (change)="uploadProfileMedia('video', $event)">
+                </label>
+                @if(profileVideoUrl()){
+                  <button class="profile-remove-button" type="button" [disabled]="profileMediaBusy()" (click)="removeProfileMedia('video')">Remove</button>
+                }
+                <small>Video formats supported by your browser · up to 50 MB</small>
+              </div>
+            </div>
+            @if(profileMediaError()){<p class="profile-media-error" role="alert">{{profileMediaError()}}</p>}
+            <p class="profile-storage-note">Media is saved in this browser for this account. Uploading a photo replaces the clip, and uploading a clip replaces the photo.</p>
+          </section>
+        </div>
+      }
+      @if (menuOpen()) { <button class="scrim" aria-label="Close navigation" (click)="menuOpen.set(false)"></button> }
+    </div>
+} @else {
+  <router-outlet />
+}

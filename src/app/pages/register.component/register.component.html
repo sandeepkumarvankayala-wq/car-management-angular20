@@ -1,0 +1,46 @@
+<main class="login-page">
+  <section class="login-card">
+    <div class="login-brand">
+      <span class="brand-mark">C</span>
+      <span>CAR<span class="brand-light">Flow</span><small>QUALITY OPERATIONS</small></span>
+    </div>
+    <div class="login-heading">
+      <div class="eyebrow">CREATE AN ACCOUNT</div>
+      <h1>Join CARFlow</h1>
+      <p>Create a local demo account for your quality workspace.</p>
+    </div>
+    <form #registrationForm="ngForm" (ngSubmit)="register()">
+      <div class="registration-fields">
+        <label class="field" for="register-name">Full name
+          <input id="register-name" class="form-control" name="name" [(ngModel)]="form.name" required placeholder="e.g. Alex Morgan">
+        </label>
+        <label class="field" for="register-email">Email address
+          <input id="register-email" class="form-control" name="email" type="email" [(ngModel)]="form.email" required autocomplete="email" placeholder="name@company.com">
+        </label>
+        @if(matchingAccount; as account){
+          <div class="assigned-role">This email belongs to {{account.name}} with role <strong>{{account.role}}</strong>. That role will be kept.</div>
+        } @else {
+          <label class="field" for="register-role">CAR role
+            <select id="register-role" class="form-control" name="role" [(ngModel)]="form.role" required>
+              <option value="Car.Initiator">Car.Initiator</option>
+              <option value="Car.Owner">Car.Owner</option>
+              <option value="Car.Approver">Car.Approver</option>
+            </select>
+          </label>
+        }
+        <label class="field" for="register-password">Password
+          <input id="register-password" class="form-control" name="password" type="password" [(ngModel)]="form.password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+        </label>
+        <label class="field" for="register-confirm-password">Confirm password
+          <input id="register-confirm-password" class="form-control" name="confirmPassword" type="password" [(ngModel)]="form.confirmPassword" required minlength="8" autocomplete="new-password" placeholder="Re-enter your password">
+        </label>
+      </div>
+      @if(error()){<p class="form-error" role="alert">{{error()}}</p>}
+      <button class="btn btn-primary login-button" type="submit" [disabled]="registrationForm.invalid || submitting()">
+        {{submitting() ? 'Creating account…' : 'Create account'}}
+      </button>
+    </form>
+    <p class="demo-notice">Demo registration only. Salted password hashes are stored in this browser; this is not production authentication.</p>
+    <p class="register-link">Already registered? <a routerLink="/login">Sign in</a></p>
+  </section>
+</main>
