@@ -28,8 +28,13 @@ Open `http://localhost:4200`.
 npm run build
 ```
 
+## Free deployment
+GitHub Actions builds and deploys `main` to GitHub Pages at
+`https://sandeepkumarvankayala-wq.github.io/car-management-angular20/`.
+Check the repository's Actions tab for deployment status.
+
 ## Data
 Initial records are in `src/app/data/cars.data.json`. The `CarService` loads this JSON and persists changes in browser localStorage under `carflow-records-v1`. Clear that key in browser storage to restore the sample records.
 
 ## Important
-This is a frontend prototype. Authentication, role-based permissions, server APIs, real file uploads, notifications and database persistence are not connected. The reports' monthly trend is explicitly sample reporting data; connect it to your API for production use.
+This is a frontend prototype. Authentication, role-based permissions, server APIs, real file uploads, notifications and database persistence are not connected. Demo records and profile media remain in each user's browser; GitHub Pages does not provide a backend. The help assistant uses local JSON guidance and is not connected to a live AI service. The reports' monthly trend is explicitly sample reporting data; connect it to your API for production use.
